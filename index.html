@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#cdb39e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Envies">
+<title>Les envies de la famille</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300..600;1,300..600&display=swap">
+<style>
+:root{--encre:#3b2a1e;--doux:#59412f;--trait:#ffffffb3;--tuile:#ffffff8c;--brun:#7d5a3a;--or:#f0cf8e;--dore:#e3a21a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--encre);font:400 1.125rem/1.45 Nunito,"Segoe UI",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#fff5e952,#fff5e952),#b99d87 url("fond.jpg") center/cover}
+main{max-width:1060px;margin:0 auto;padding:calc(1.25rem + env(safe-area-inset-top)) 16px calc(4rem + env(safe-area-inset-bottom))}
+h1{font-size:2rem;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.45rem;font-weight:400;margin:2rem 0 .75rem}
+p{margin:.35rem 0;max-width:62ch}
+.doux{color:var(--doux)}
+button,.lien{font:inherit;min-height:48px;padding:.55rem 1.1rem;border-radius:12px;border:1px solid var(--trait);background:#ffffff8c;color:var(--encre);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.lien:hover{border-color:var(--brun)}
+button.plein{background:var(--brun);border-color:var(--brun);color:#fff}
+button.plein:hover{background:#694a2e}
+button.nu{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:.4rem}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--brun);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.gens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}
+.gens button{flex-direction:column;justify-content:flex-start;padding:0 0 .9rem;min-width:0;overflow:hidden;border-radius:16px;background:var(--tuile);font-size:1.25rem;overflow-wrap:anywhere}
+.gens small{font-size:1rem;color:var(--doux)}
+.ronds{display:flex;width:100%;aspect-ratio:1;margin-bottom:.6rem}
+.rond{flex:1;min-width:0;height:100%;object-fit:cover;display:grid;place-items:center;background:#ffffff59;color:var(--brun);font-size:4rem;font-weight:300}
+.rond+.rond{border-left:1px solid #fff}
+.gens .choisi,.gens button:disabled{opacity:1;border-color:var(--dore);box-shadow:0 0 0 4px var(--dore),0 0 22px 4px #ffd36b;background:#ffefc9d9}
+.qui{display:flex;align-items:center;gap:1.1rem;margin:.75rem 0 1rem}
+.qui h1{min-width:0;overflow-wrap:anywhere}
+.qui .ronds{flex:none;width:auto;aspect-ratio:auto;margin:0}
+.qui .rond{flex:none;width:84px;height:84px;border-radius:50%;border:4px solid var(--dore);box-shadow:0 0 16px 2px #ffd36b;background:#f6e9d8;font-size:2.2rem}
+.qui .rond+.rond{margin-left:-20px;border-left:4px solid var(--dore)}
+.envies{columns:300px;column-gap:16px;margin-top:1rem}
+.envie{break-inside:avoid;margin-bottom:16px;background:var(--tuile);border:1px solid var(--trait);border-radius:16px;overflow:hidden}
+.envies.reves .envie{border-color:var(--or);background:#fff9eab3}
+.cat{margin-top:12px}
+.cat>summary{list-style:none;display:flex;align-items:center;gap:.75rem;min-height:56px;padding:.6rem 1.1rem;border:1px solid var(--trait);border-radius:16px;background:var(--tuile);font-size:1.25rem;cursor:pointer}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary:hover{border-color:var(--brun)}
+.cat>summary small{margin-left:auto;font-size:1rem;color:var(--doux);white-space:nowrap}
+.cat>summary::before{content:"";flex:none;width:.6rem;height:.6rem;border:solid var(--brun);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+.cat[open]>summary::before{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.cat>summary::before{transition:none}}
+.choixcat{display:grid;gap:.6rem;margin-top:1rem}
+.envie img{display:block;width:100%;max-height:300px;object-fit:contain;background:#fff}
+.envie img:not([src]){height:190px;background:#ffffff80}
+.corps{padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.corps h3{font-size:1.2rem;font-weight:400;line-height:1.35;margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.actions{padding-top:.4rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.pris{background:var(--or);border-radius:10px;padding:.45rem .75rem}
+.note{background:#efc566;border:1px solid #b5852b;border-radius:12px;padding:.75rem 1rem;margin:1rem 0}
+.vide{padding:2rem 1rem;text-align:center;background:#ffffff59;border:1px dashed var(--brun);border-radius:16px;margin-top:1rem}
+.vide p{margin-inline:auto}.vide b{font-weight:600}
+.motdoux{white-space:pre-line;font-style:italic;color:var(--doux);margin:.5rem 0 .75rem}
+dialog{border:0;border-radius:18px;padding:1.25rem;width:min(520px,calc(100vw - 24px));max-height:92dvh;overflow:auto;background:#fbf4ea;color:var(--encre)}
+dialog::backdrop{background:#3b2a1e8c}
+dialog button{border-color:#cdb497}
+label,legend{font-weight:600}
+label{display:block;margin:1rem 0 .3rem}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:.7rem;border:1px solid #a78d70;border-radius:10px;background:#fff;color:var(--encre)}
+input[type=file]{font:inherit;max-width:100%}
+fieldset{border:0;padding:0;margin:1rem 0 0}legend{margin-bottom:.3rem;padding:0}
+.genre{display:flex;flex-wrap:wrap;gap:8px}
+.genre label{font-weight:400;margin:0;min-height:48px;padding:.5rem 1rem;border:1px solid #a78d70;border-radius:10px;background:#fff;display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.genre input{width:20px;height:20px;accent-color:var(--brun)}
+.images{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.images label{font-weight:400;margin:0;border:3px solid #dcc9b1;border-radius:10px;overflow:hidden;cursor:pointer;position:relative;background:#fff;min-height:104px;display:grid;place-items:center}
+.images img{width:100%;height:104px;object-fit:contain;display:block}
+.images input{position:absolute;opacity:0}
+.images label:has(:checked){border-color:var(--brun);outline:2px solid var(--brun)}
+.images label:has(:focus-visible){outline:3px solid var(--encre)}
+.pied{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1.4rem}
+#mot{position:fixed;inset:auto 16px calc(20px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--encre);color:#fff;padding:.8rem 1.1rem;border-radius:12px}
+@media(max-width:480px){.gens{grid-template-columns:1fr 1fr}.pied button{flex:1}}
+</style>
+</head>
+<body>
+<main id="page" aria-live="polite"><p>Je prépare les listes…</p></main>
+<dialog id="fiche"></dialog>
+<div id="mot" role="status" hidden></div>
+<script src="config.js"></script>
+<script>
+// Le code familial accompagne chaque demande. Sans lui, Google n'envoie ni prenom, ni portrait, ni envie.
+async function api(quoi,a={}){
+  if(!ADRESSE)throw Error("L'application n'est pas encore reliée au tableau.");
+  let r;try{const q=await fetch(ADRESSE,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({code,quoi,a:{moi,...a}})});r=await q.json()}
+  catch{throw Error(navigator.onLine?"Le tableau ne répond pas. Réessaie dans un instant.":"Il n'y a pas de connexion internet. Réessaie quand elle sera revenue.")}
+  if(r.code){code="";garde.ecrit("",CODE);demandeCode(r.erreur);throw Object.assign(Error(r.erreur),{su:true})}
+  if(r.erreur)throw Error(r.erreur);
+  return r.ok}
+
+const $=s=>document.querySelector(s), page=$("#page"), fiche=$("#fiche");
+const h=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const sur=u=>/^https?:\/\//i.test(u||"")?u:"";
+const CODE="envies-code",MOI="envies-moi",garde={lit(k=MOI){try{return localStorage.getItem(k)||""}catch{return""}},ecrit(v,k=MOI){try{localStorage.setItem(k,v)}catch{}}};
+const de=n=>(/^[aeiouyhéèêâîô]/i.test(n)?"d'":"de ")+n;
+const mots={mot(t){const m=$("#mot");m.textContent=t;m.hidden=false;clearTimeout(m.t);m.t=setTimeout(()=>m.hidden=true,4500)}};
+let moi=garde.lit(), listes=[], ici=null, envies=[], choix="", code=garde.lit(CODE), PORTRAITS={}, invite=null;
+// Lien d'invitation : adresse#code=... (ce qui suit # n'est jamais envoye a l'hebergeur).
+const recu=/^#code=(.+)/.exec(location.hash);if(recu){try{code=decodeURIComponent(recu[1]);garde.ecrit(code,CODE)}catch{}}
+history.replaceState(null,"",location.href.split("#")[0]);
+
+function demandeCode(erreur){if(fiche.open)fiche.close();ici=null;
+  page.innerHTML=`<header><h1>Les envies de la famille</h1></header><form id="entree" style="max-width:420px"><label for="code">Le code de la famille</label><input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required><p class="doux">${h(erreur||"Il est dans le message d'invitation. Tu ne le taperas qu'une fois.")}</p><button class="plein" type="submit">Entrer</button></form>`;
+  $("#entree").onsubmit=e=>{e.preventDefault();code=$("#code").value.trim();garde.ecrit(code,CODE);agir($("#entree button"),accueil)}}
+async function portraits(version){let g={};try{g=JSON.parse(garde.lit("envies-portraits")||"{}")}catch{}
+  if(g.v!==version)try{g={v:version,p:await api("portraits")};garde.ecrit(JSON.stringify(g),"envies-portraits")}catch(e){if(e.su)throw e}
+  PORTRAITS=g.p||{}}
+// Installer : Android le propose par un bouton, l'iPhone passe par son menu Partager.
+const installee=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true, iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e;const b=$("#installe");if(b)b.hidden=false});
+addEventListener("appinstalled",()=>{invite=null;const b=$("#installe");if(b)b.hidden=true});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+
+const rond=l=>`<span class="ronds" aria-hidden="true">${l.membres.map(m=>PORTRAITS[m]?`<img class="rond" src="${PORTRAITS[m]}" alt="">`:`<span class="rond">${h(m[0])}</span>`).join("")}</span>`;
+async function accueil(){
+  if(!code)return demandeCode();
+  const a=await api("accueil");await portraits(a.portraits);listes=a.listes;ici=null;
+  if(!a.gens.includes(moi)){moi="";
+    page.innerHTML=`<header><h1>Bonjour ! Qui es-tu ?</h1></header><p class="doux">Touche ton prénom. La page s'en souviendra la prochaine fois.</p><div class="gens" style="margin-top:1.25rem">${a.gens.map(g=>`<button data-a="moi" data-v="${h(g)}">${rond({membres:[g]})}${h(g)}</button>`).join("")}</div>`;return}
+  const b=l=>`<button data-a="ouvre" data-v="${h(l.id)}" class="${l.membres.length>1?"duo":""}${l.id===moi?"choisi":""}">${rond(l)}${l.id===moi?"Ma liste":h(l.nom)}<small>${l.nb?l.nb+(l.nb>1?" envies":" envie"):"Rien pour l'instant"}</small></button>`;
+  const seuls=listes.filter(l=>l.membres.length<2).sort((x,y)=>(y.id===moi)-(x.id===moi)),duos=listes.filter(l=>l.membres.length>1);
+  page.innerHTML=`<header><h1>Les envies de la famille</h1><button class="nu" data-a="change">Je ne suis pas ${h(moi)}</button></header><p>Bonjour ${h(moi)}, pour qui cherches-tu une idée ?</p><div class="gens" style="margin-top:1rem">${seuls.map(b).join("")}</div>${duos.length?`<h2>Pour les couples</h2><div class="gens">${duos.map(b).join("")}</div>`:""}<p id="installe" style="margin-top:2rem" ${!installee()&&(invite||iphone)?"":"hidden"}><button data-a="installe">Installer l'application</button></p>`}
+
+// Les categories, dans l'ordre d'affichage. La cle est celle de la colonne « genre » du tableau.
+const CATS=[["reve","Rêves"],["p20","Moins de 20 €"],["p50","De 20 à 50 €"],["p100","De 50 à 100 €"],["riche","Richissime (plus de 100 €)"],["","À ranger"]],nomCat=g=>CATS.find(c=>c[0]===g)[1];
+const deplies={}; // ce que la personne a ouvert ou ferme, garde tant que l'application est ouverte
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches?.(".cat")&&ici)deplies[ici.id+"|"+d.dataset.cat]=d.open},true);
+function categories(mien){const la=CATS.map(([g,t])=>[g,t,envies.filter(x=>x.genre===g)]).filter(c=>c[2].length);
+  return la.map(([g,t,l])=>`<details class="cat" data-cat="${g}" ${deplies[ici.id+"|"+g]??(!g||la.length<2)?"open":""}><summary>${t}<small>${l.length} ${l.length>1?"envies":"envie"}</small></summary><div class="envies${g==="reve"?" reves":""}">${l.map(x=>carte(x,mien)).join("")}</div></details>`).join("")}
+function carte(x,mien){
+  const vieux=x.pris?.[0]==="?",note=vieux?x.pris.slice(1):"";
+  const pris=x.pris?`<div class="pris">${x.retiree?"N'est plus dans sa liste, mais tu t'en occupais":x.mienne?(x.pris===moi?"Tu t'en occupes":"Vous vous en occupez, "+h(x.pris)):vieux?"Déjà réservé"+(note?" ("+h(note)+")":""):h(x.pris)+(listes.some(l=>l.id===x.pris&&l.membres.length>1)?" s'en occupent":" s'en occupe")}${x.note?`<br>${h(x.note)}`:""}</div>`:"";
+  return `<article class="envie">${x.photo?`<img data-photo="${x.id}" alt="">`:""}<div class="corps"><h3>${h(x.quoi)}</h3>${x.idee?`<div class="doux">Idée ${h(x.idee===moi?"de toi":de(x.idee))}, cachée ${h(ici.membres.length>1?"au couple":"à "+ici.nom)}</div>`:""}${pris}<div class="actions">${!mien&&!x.pris?`<button class="plein" data-a="prend" data-v="${x.id}">Je m'en occupe</button>`:""}${!mien&&vieux?`<button data-a="prend" data-v="${x.id}">C'était moi</button>`:""}${x.mienne?`<button data-a="offert" data-v="${x.id}">${x.genre==="reve"?"C'est réalisé":"C'est offert"}</button><button data-a="lache" data-v="${x.id}">Je ne m'en occupe plus</button>`:""}${sur(x.lien)?`<a class="lien" href="${h(x.lien)}" target="_blank" rel="noopener noreferrer">Voir le lien</a>`:""}${!x.genre&&!x.retiree?`<button data-a="range" data-v="${x.id}">Choisir la catégorie</button>`:""}${x.modifiable&&!x.retiree?`<button class="nu" data-a="modifie" data-v="${x.id}">Modifier</button>`:""}</div></div></article>`}
+async function ouvre(id){
+  ici=listes.find(l=>l.id===id);envies=await api("liste",{liste:id});
+  const mien=ici.membres.includes(moi),aussi=ici.membres.length>1?[]:listes.filter(l=>l.membres.length>1&&l.membres.includes(ici.id)),titre=ici.id===moi?"Ma liste":mien?"Notre liste":"La liste "+de(ici.nom);
+  page.innerHTML=`<header><button data-a="retour">Toutes les listes</button><button class="plein" data-a="nouvelle">Ajouter une envie</button></header><div class="qui">${rond(ici)}<h1>${h(titre)}</h1></div>${ici.mot?`<p class="motdoux">${h(ici.mot)}</p>`:""}${aussi.map(l=>`<p><button data-a="ouvre" data-v="${h(l.id)}">Voir aussi la liste ${h(l.nom)}</button></p>`).join("")}${mien?`<div class="note">Pour garder la surprise, tu ne vois pas ici ce que les autres ont prévu.</div>`:""}${envies.length?categories(mien):`<div class="vide"><p><b>Aucune envie pour l'instant</b></p><p class="doux">Touche « Ajouter une envie » pour noter la première.</p></div>`}`;
+  if(envies.some(x=>x.photo))api("photos",{liste:id}).then(p=>document.querySelectorAll("[data-photo]").forEach(i=>{if(p[i.dataset.photo])i.src=p[i.dataset.photo]})).catch(()=>{})}
+
+function formulaire(x){
+  const mien=ici.membres.includes(moi),liste=ici.id; // retenue ici : on peut changer de page pendant l'envoi
+  fiche.innerHTML=`<form method="dialog" id="f"><div class="qui">${rond(ici)}<h1>${x?"Modifier l'envie":"Ajouter une envie"}</h1></div><p class="doux">${mien?"Toute la famille la verra.":h(`Ce sera une idée de toi. ${ici.nom} ne la ${ici.membres.length>1?"verront":"verra"} pas.`)}</p>
+<fieldset class="genre"><legend>Dans quelle catégorie ?</legend>${CATS.map(([g,t])=>`<label><input type="radio" name="genre" value="${g}" ${(x?.genre||"")===g?"checked":""}>${g?g==="reve"?"Un rêve à réaliser":t:"Je ne sais pas"}</label>`).join("")}</fieldset>
+<label for="quoi">Qu'est-ce qui ferait plaisir ?</label><textarea id="quoi" rows="3" maxlength="1000" required>${h(x?.quoi)}</textarea>
+<label for="lien">Lien vers un site (si tu en as un)</label><input id="lien" type="text" inputmode="url" value="${h(x?.lien)}">
+<div id="trouve" role="status"></div>
+<label for="photo">Ou ta propre photo</label><input id="photo" type="file" accept="image/*">
+<div class="pied">${x?`<button type="button" class="nu" data-a="enleve" data-v="${x.id}" style="margin-right:auto">Enlever de la liste</button>`:""}<button type="button" data-a="ferme">Annuler</button><button class="plein" type="submit">${x?"Enregistrer":"Ajouter"}</button></div></form>`;
+  fiche.showModal();choix="";let vu=x?.lien||"";
+  const cherche=async()=>{let l=$("#lien").value.trim();if(l&&!/^https?:\/\//i.test(l))l="https://"+l;if(l===vu)return;vu=l;choix="";const z=$("#trouve");if(!l||!URL.canParse(l)){z.innerHTML="";return}
+    z.innerHTML=`<p class="doux">Je cherche les images de ce site…</p>`;let im=[];try{im=await api("images",{lien:l})}catch{}
+    if(vu!==l||!z.isConnected)return;
+    if(!im.length){z.innerHTML=`<p class="doux">Je n'ai pas trouvé d'image sur ce site. Tu peux ajouter une photo toi-même.</p>`;return}
+    choix=im[0];z.innerHTML=`<fieldset class="images"><legend>${im.length>1?"Choisis l'image":"Image trouvée"}</legend>${im.map((u,i)=>`<label><input type="radio" name="image" value="${h(u)}" ${i?"":"checked"}><img src="${h(u)}" alt="Image ${i+1}" referrerpolicy="no-referrer"></label>`).join("")}<label class="sans"><input type="radio" name="image" value="">Aucune</label></fieldset>`;
+    z.onchange=e=>choix=e.target.value;
+    // Une image qui ne s'affiche pas ne peut pas etre choisie.
+    z.querySelectorAll("img").forEach(i=>i.onerror=()=>{const b=i.parentNode,r=b.querySelector("input").checked;b.remove();if(r){const s=z.querySelector("input");s.checked=true;choix=s.value}})};
+  $("#lien").onchange=cherche;$("#lien").onpaste=()=>setTimeout(cherche,50);
+  $("#f").onsubmit=ev=>{ev.preventDefault();const form=ev.target,b=ev.submitter||$("#f [type=submit]");agir(b,async()=>{
+    const quoi=$("#quoi").value.trim();if(!quoi)throw Error("Écris ce qui ferait plaisir.");
+    let lien=$("#lien").value.trim();if(lien&&!/^https?:\/\//i.test(lien))lien="https://"+lien;
+    if(lien&&!URL.canParse(lien))throw Error("Ce lien ne semble pas complet. Recopie-le depuis le site.");
+    const genre=$("#f [name=genre]:checked").value,sienne=$("#photo").files[0];let f=sienne,rate=false;
+    if(!f&&choix){const d=await api("image",{url:choix}).catch(()=>"");if(d)f=new Blob([Uint8Array.from(atob(d.split(",")[1]),c=>c.charCodeAt(0))],{type:d.slice(5,d.indexOf(";"))});rate=!f}
+    let photo="";try{photo=await reduit(f)}catch(e){if(sienne)throw e;rate=true}
+    await api(x?"modifie":"ajoute",{liste,id:x?.id,quoi,lien,photo,genre});deplies[liste+"|"+genre]=true;
+    if(form.isConnected&&fiche.open)fiche.close();if(ici?.id===liste)await ouvre(liste);mots.mot((x?"C'est modifié.":"C'est ajouté.")+(rate?" L'image de ce site n'a pas pu être copiée.":""))})}}
+async function reduit(f){if(!f)return"";let i;try{i=await createImageBitmap(f)}catch{throw Error("Cette photo ne peut pas être lue. Essaie avec une autre.")}
+  for(const [cote,q] of [[900,.8],[700,.75],[560,.7],[420,.6]]){const r=Math.min(1,cote/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*r;c.height=i.height*r;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",q);if(u.length<=120000)return u}throw Error("Cette photo est trop lourde. Essaie avec une autre.")}
+async function agir(b,f){if(b)b.disabled=true;try{await f()}catch(e){mots.mot(e.message||"Ça n'a pas marché. Réessaie dans un instant.");if(ici&&!fiche.open&&!e.su)await ouvre(ici.id).catch(()=>{});if(!listes.length&&!e.su)page.innerHTML=`<header><h1>Les envies de la famille</h1></header><p>${h(e.message)}</p><p><button class="plein" data-a="retour">Réessayer</button></p>`}finally{if(b)b.disabled=false}}
+const G={
+  moi:v=>{moi=v;garde.ecrit(v);return accueil()}, change:()=>{moi="";garde.ecrit("");return accueil()},
+  retour:()=>{history.replaceState(null,"");return accueil()}, ouvre:async v=>{await ouvre(v);history.pushState({liste:v},"");scrollTo(0,0)},
+  installe:async()=>{if(invite){const i=invite;invite=null;i.prompt();return}fiche.innerHTML=`<h1>Installer l'application</h1><p>1. Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</p><p>2. Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</p><p class="doux">À la première ouverture, l'application redemandera le code de la famille.</p><div class="pied"><button class="plein" data-a="ferme">J'ai compris</button></div>`;fiche.showModal()},
+  nouvelle:()=>formulaire(), modifie:v=>formulaire(envies.find(x=>x.id===v)), ferme:()=>fiche.close(),
+  prend:async v=>{await api("prend",{id:v});await ouvre(ici.id);mots.mot("Merci ! Les autres verront que tu t'en occupes.")},
+  range:v=>{const x=envies.find(x=>x.id===v);fiche.innerHTML=`<h1>Choisir la catégorie</h1><p>${h(x.quoi)}</p><div class="choixcat">${CATS.filter(c=>c[0]).map(([g,t])=>`<button data-a="classe" data-v="${x.id}|${g}">${t}</button>`).join("")}</div><div class="pied"><button class="nu" data-a="ferme">Annuler</button></div>`;fiche.showModal()},
+  classe:async v=>{const [id,genre]=v.split("|");await api("classe",{id,genre});fiche.close();await ouvre(ici.id);mots.mot("Rangé dans « "+nomCat(genre)+" ».")},
+  lache:async v=>{await api("lache",{id:v});await ouvre(ici.id);mots.mot("C'est noté, quelqu'un d'autre peut s'en occuper.")},
+  offert:async v=>{if(!confirm((envies.find(x=>x.id===v)?.genre==="reve"?"C'est réalisé ?":"C'est offert ?")+" L'envie disparaîtra de la liste pour tout le monde."))return;await api("offert",{id:v});await ouvre(ici.id);mots.mot("Bravo, c'est noté !")},
+  enleve:async v=>{if(!confirm("Enlever cette envie de la liste ?"))return;await api("enleve",{id:v});fiche.close();await ouvre(ici.id);mots.mot("C'est enlevé.")}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)agir(b,()=>G[b.dataset.a](b.dataset.v))});
+// Le bouton retour du telephone revient aux listes au lieu de fermer l'application.
+addEventListener("popstate",e=>{if(fiche.open){fiche.close();if(ici)history.pushState({liste:ici.id},"");return}agir(null,()=>e.state?.liste&&listes.length?ouvre(e.state.liste):accueil())});
+agir(null,accueil);
+</script>
+</body>
+</html>
